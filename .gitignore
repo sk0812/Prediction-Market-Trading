@@ -1,0 +1,33 @@
+# Build artifacts
+build/
+bin/
+obj/
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+cmake_install.cmake
+install_manifest.txt
+Makefile
+*.cmake
+
+# Compiled binaries
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# IDEs and OS
+.vscode/
+.idea/
+.DS_Store
+.cache/
+
+GEMINI.md
+PROJECT_PHASES.md
