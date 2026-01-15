@@ -19,3 +19,21 @@ target_include_directories(PredictionEngineLib PUBLIC
 # Executable: main.cpp
 add_executable(PredictionEngine src/main.cpp)
 target_link_libraries(PredictionEngine PRIVATE PredictionEngineLib)
+
+# ----------------------------
+# Unit testing (GoogleTest)
+# ----------------------------
+include(FetchContent)
+enable_testing()
+
+FetchContent_Declare(
+  googletest
+  URL https://github.com/google/googletest/archive/refs/tags/v1.14.0.zip
+)
+
+
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+
+FetchContent_MakeAvailable(googletest)
+
+add_subdirectory(tests)
