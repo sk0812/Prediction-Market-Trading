@@ -1,8 +1,10 @@
 #pragma once
 #include "Order.hpp"
+#include "Trade.hpp"
 #include <map>
 #include <deque>
 #include <iostream>
+#include <functional>
 
 namespace pm {
 
@@ -17,11 +19,23 @@ private:
     // Best Bid is the *highest* price.
     std::map<uint64_t, std::deque<Order>, std::greater<uint64_t>> Bid;
 
+    std::function<void(const Trade&)> on_trade_;
+
+    void emitTrade(const Trade& t) {
+        if (on_trade_) on_trade_(t);
+    }
+
+
+
 public:
     void addOrder(const Order& order);
     Order getBestBid() const;
     Order getBestAsk() const;
     void print() const;
+    
+    void setTradeCallback(std::function<void(const Trade&)> cb) {
+        on_trade_ = std::move(cb);
+    }
 };
 
 

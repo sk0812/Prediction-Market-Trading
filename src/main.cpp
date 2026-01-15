@@ -4,6 +4,19 @@
 int main() {
     pm::OrderBook book;
 
+    // Register the callback BEFORE trading starts to capture all execution events.
+    // If we registered this later, we would miss the trades triggered by Order #4.
+    book.setTradeCallback([](const pm::Trade& t) {
+        std::cout
+            << "TRADE MATCHED:"
+            << " Taker=" << t.taker_order_id
+            << " Maker=" << t.maker_order_id
+            << " Px=" << t.price
+            << " Qty=" << t.quantity
+            << " Ts=" << t.timestamp
+            << "\n";
+    });
+
     // Phase 1: Resting Liquidity
     // Invariant: Bids must be sorted by Price (Desc) then Time (Asc).
     book.addOrder(pm::Order(1, 50, 10, pm::Side::BUY, 100)); 

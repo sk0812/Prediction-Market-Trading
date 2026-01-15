@@ -42,6 +42,14 @@ void OrderBook::addOrder(const Order& order) {
                 incoming.remaining_quantity -= traded;
                 restingAsk.remaining_quantity -= traded;
 
+                emitTrade(pm::Trade{
+                    .taker_order_id = incoming.id,
+                    .maker_order_id = restingAsk.id,
+                    .price = restingAsk.price,
+                    .quantity = traded,
+                    .timestamp = incoming.timestamp
+                });
+
                 // Cleanup: If resting order is fully filled, remove from queue
                 if (restingAsk.remaining_quantity == 0) askQueue.pop_front();
             }
@@ -75,8 +83,18 @@ void OrderBook::addOrder(const Order& order) {
                 Order& restingBid = bidQueue.front();
 
                 uint64_t traded = std::min(incoming.remaining_quantity, restingBid.remaining_quantity);
+
                 incoming.remaining_quantity -=traded;
                 restingBid.remaining_quantity -=traded;
+
+                emitTrade(pm::Trade{
+                    .taker_order_id = incoming.id,
+                    .maker_order_id = restingBid.id,
+                    .price = restingBid.price,
+                    .quantity = traded,
+                    .timestamp = incoming.timestamp
+                });
+
 
                 if (restingBid.remaining_quantity == 0) bidQueue.pop_front();
             }
